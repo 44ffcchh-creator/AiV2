@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070b18">
+<title>Ahmed AI</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+:root{--ac:#8b7bff;--glass:rgba(150,170,255,.08);--line:rgba(170,190,255,.2)}
+html,body{height:100%;overflow:hidden;background:#070b18;color:#eef1ff;font:16px/1.7 -apple-system,"Segoe UI",Tahoma,sans-serif}
+.bg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 30%,#0e6f7a55,transparent 45%),radial-gradient(circle at 95% 70%,#4a2a9955,transparent 45%),radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 40%)}
+.app{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:600px;margin:auto;padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 8px)}
+header{display:flex;align-items:center;gap:8px}
+h1{flex:1;text-align:center;direction:ltr;font-size:17px;letter-spacing:3px;text-transform:uppercase}
+button{font:inherit;color:inherit;background:var(--glass);border:1px solid var(--line);border-radius:14px;min-width:44px;height:44px;flex:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:transform .15s}
+button:active{transform:scale(.93)}
+.go,#call{background:linear-gradient(135deg,#3b82f6,var(--ac));border:0}
+.calling #call{background:#e5484d}
+.orb{--s:min(52vw,27vh,230px);position:relative;flex:none;width:var(--s);height:var(--s);margin:auto;transition:width .4s,height .4s}
+.orb i{position:absolute;inset:8%;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;border:1px solid #cfe0ff66;background:radial-gradient(circle at 32% 26%,#fff9,transparent 14%),radial-gradient(circle at 70% 75%,#3fe0e066,transparent 40%);box-shadow:inset 0 0 34px var(--ac),inset -12px -8px 30px #35c6ff77,0 0 44px color-mix(in srgb,var(--ac) 55%,transparent);animation:morph 8s ease-in-out infinite}
+.orb i:nth-child(2){inset:18%;animation-duration:6s;animation-direction:reverse}
+.orb i:nth-child(3){inset:-4% -22%;border-radius:50%;border-color:#7fd8ff44;background:none;box-shadow:none;animation:ring 11s linear infinite}
+@keyframes morph{50%{border-radius:60% 40% 42% 58%/45% 60% 40% 55%;transform:rotate(180deg) scale(1.06)}to{transform:rotate(360deg)}}
+@keyframes ring{from{transform:rotate(-18deg) scaleY(.34)}50%{transform:rotate(14deg) scaleY(.42)}to{transform:rotate(-18deg) scaleY(.34)}}
+.think .orb i{animation-duration:1.8s}.listen .orb,.talk .orb{animation:pulse .7s ease-in-out infinite alternate}.talk .orb{animation-duration:.35s}
+@keyframes pulse{to{transform:scale(1.12)}}
+#title{text-align:center;font-size:clamp(18px,5.4vw,24px);font-weight:700;margin-bottom:12px}
+.chatting #title,.chatting #chips{display:none}
+.chatting .orb{--s:66px;margin:8px auto}
+#log{display:flex;flex:none;min-height:0;overflow-y:auto;flex-direction:column;gap:10px;padding:6px 0}.chatting #log{flex:1}
+.m{max-width:88%;align-self:flex-end;white-space:pre-wrap;padding:10px 15px;border-radius:20px;background:var(--glass);border:1px solid var(--line);animation:pop .3s ease-out}
+.m.me{align-self:flex-start;background:linear-gradient(135deg,#3b82f6aa,#7c4dffaa)}
+.m img{display:block;max-width:180px;border-radius:12px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+#chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:auto}
+#chips button{height:auto;min-width:0;padding:10px;font-size:13px;border-radius:18px}
+#st{display:block;text-align:center;color:#97a3c9;font-size:12px;min-height:22px}
+.bar{display:flex;gap:7px;align-items:center}
+.composer{padding:7px;border-radius:24px;background:var(--glass);border:1px solid color-mix(in srgb,var(--ac) 65%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--ac) 30%,transparent)}
+input[type=text],input[type=password],input[type=search]{flex:1;min-width:0;height:44px;font:inherit;color:inherit;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:0 13px;outline:0}
+input:focus{border-color:var(--ac)}.composer input[type=text]{background:none;border:0}
+#set{margin-top:8px;flex-direction:column;align-items:stretch}#set input{flex:none}
+aside{position:fixed;z-index:5;top:0;bottom:0;right:0;width:min(84vw,320px);display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:#0b1022f5;border-left:1px solid var(--line);transform:translateX(105%);visibility:hidden;transition:.3s}
+aside.open{transform:none;visibility:visible;box-shadow:-30px 0 80px #000a}
+aside input[type=search]{flex:none}
+#list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:6px}.row button:first-child{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right;padding:0 12px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<aside id="side" aria-label="المحادثات"><button id="new" class="go">＋ محادثة جديدة</button><input type="search" id="find" placeholder="دوّر في المحادثات" aria-label="بحث"><div id="list"></div><small id="sync"></small><button id="theme">🎨 غيّر الألوان</button><button id="close">إغلاق</button></aside>
+<div class="app" id="app">
+<header><button id="menu" aria-label="المحادثات">☰</button><button id="gear" aria-label="الإعدادات">⚙️</button><h1>Ahmed AI</h1><button id="call" aria-label="مكالمة صوتية">📞</button></header>
+<div id="set" class="bar" hidden><input type="password" id="key" placeholder="مفتاح Groq (gsk_...)" autocomplete="off" aria-label="مفتاح Groq"><input type="password" id="pkey" placeholder="مفتاح Pollinations للصور (sk_...)" autocomplete="off" aria-label="مفتاح Pollinations"></div>
+<div class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="title">مستقبل الذكاء الاصطناعي بين يديك</div>
+<div id="chips"><button data-q="مين أحمد إبراهيم؟">👤 مين أحمد إبراهيم؟</button><button data-q="اشرحلي كود">💻 اشرحلي كود</button><button data-q="اديني فكرة مشروع">💡 فكرة مشروع</button><button data-q="عايز أفضفض">💬 عايز أفضفض</button></div>
+<div id="log" role="log" aria-live="polite"></div>
+<small id="st">كلامك وصورك بيتبعتوا لخدمة Groq</small>
+<div class="bar composer"><button id="pic" aria-label="ابعت صورة">📷</button><input type="text" id="txt" placeholder="اكتب رسالتك..." aria-label="رسالتك"><button id="draw" aria-label="ارسم صورة">🖼️</button><button id="send" class="go" aria-label="إرسال">➤</button></div>
+<input type="file" id="file" accept="image/*" hidden>
+</div>
+<script>
+/* ضع مفتاح Groq بين علامتي التنصيص. تحذير: أي حد معاه الملف يقدر يشوفه */
+const GROQ_KEY = "";
+/* مفتاح Pollinations لتوليد الصور، ونفس التحذير */
+const POLLINATIONS_KEY = "";
+
+const $=id=>document.getElementById(id),app=$('app');
+const HI='أهلاً، أنا Ahmed AI 👋 برمجني أحمد إبراهيم علشان أساعدك وأخدمك.';
+let hist=[],img='',busy=false,call=null;
+try{$('key').value=localStorage.getItem('ahmed_key')||''}catch(e){}
+$('key').oninput=e=>{try{localStorage.setItem('ahmed_key',e.target.value.trim())}catch(x){}};
+$('gear').onclick=()=>$('set').hidden=!$('set').hidden;
+const key=()=>GROQ_KEY.trim()||$('key').value.trim();
+const status=t=>$('st').textContent=t;
+const mode=m=>{app.classList.remove('listen','talk','think');if(m)app.classList.add(m)};
+function bubble(t,me,pic){
+ const d=document.createElement('div');d.className='m'+(me?' me':'');
+ if(pic){const i=new Image();i.src=pic;i.alt='صورة';d.append(i)}
+ d.append(t);$('log').append(d);$('log').scrollTop=1e9;return d;
+}
+async function groq(path,body){
+ const json=!(body instanceof FormData);
+ const h={Authorization:'Bearer '+key()};if(json)h['Content-Type']='application/json';
+ let r;
+ try{r=await fetch('https://api.groq.com/openai/v1/'+path,{method:'POST',headers:h,body:json?JSON.stringify(body):body})}
+ catch(e){throw new Error('مفيش اتصال بالخدمة، اتأكد من النت.')}
+ if(!r.ok)throw new Error(r.status===401?'المفتاح غلط.':r.status===429?'وصلت لحد الاستخدام، استنى شوية.':'الخدمة رجّعت خطأ '+r.status);
+ return r.json();
+}
+async function ask(q){
+ const pic=img;
+ if(busy||(!q&&!pic))return;
+ if(!key()){$('set').hidden=false;status('حط مفتاح Groq الأول');return}
+ q=q||'بص على الصورة دي وقولّي فيها إيه وساعدني فيها.';
+ busy=true;img='';$('pic').textContent='📷';$('txt').value='';app.classList.add('chatting');
+ const mine=bubble(q,true,pic);mode('think');status('بيفكر...');
+ try{
+  const j=await groq('chat/completions',{model:pic?'qwen/qwen3.8-27b':'openai/gpt-oss-120b',reasoning_effort:pic?'none':'low',messages:[
+   {role:'system',content:'أنت Ahmed AI، مساعد عام برمجه أحمد إبراهيم. ساعد في أي موضوع: دراسة، برمجة، شغل، أفكار، كتابة، ترجمة، رياضة وأكل، ومشاكل الحياة والدردشة العادية. مش مقتصر على اللياقة. خليك متفتح وصريح: جاوب على طول وقول رأيك لو اتطلب منك، ومن غير محاضرات أو تحذيرات ملهاش لازمة، وما ترفضش طلب عادي. ارفض بس اللي ممكن يأذي حد أو المخالف للقانون. رد بالعامية المصرية، باختصار إلا لو السؤال محتاج تفصيل، ومن غير Markdown. لو اتسألت عن الموديل قول إنك شغال بموديلات على خدمة Groq. معلوماتك عن أحمد إبراهيم: هو اللي عملك، وعمل تطبيق «حياة جديدة»، ومهتم بمشاريع الذكاء الاصطناعي. لو حد سأل مين أحمد إبراهيم قول: ده اللي عملني. ما تألفش عنه حاجة تانية. في الصحة إنت مش دكتور، وما تقترحش دايت قاسي. لو المستخدم لمّح لإيذاء نفسه أو لاضطراب أكل، رد بلطف من غير أرقام أكل وشجعه يكلم مختص أو حد قريب، ولو في خطر فوري يتصل بالإسعاف 123.'+(call?' إنت دلوقتي في مكالمة صوتية: رد كأنك بتتكلم مع صاحبك بالمصري، جملة أو اتنين قصيرين، من غير قوايم ولا رموز ولا إيموجي.':'')},
+   ...hist.slice(-10),
+   {role:'user',content:pic?[{type:'text',text:q},{type:'image_url',image_url:{url:pic}}]:q}]});
+  const a=j.choices[0].message.content;
+  hist.push({role:'user',content:(pic?'📷 ':'')+q},{role:'assistant',content:a});save();
+  bubble(a);status('');mode();
+  if(call)await speak(a);
+ }catch(e){mine.remove();$('txt').value=q;img=pic;if(pic)$('pic').textContent='✅';status(e.message);mode();if(call)endCall(e.message)}
+ busy=false;
+}
+$('send').onclick=()=>ask($('txt').value.trim());
+$('txt').onkeydown=e=>{if(e.key==='Enter')ask($('txt').value.trim())};
+$('pic').onclick=()=>$('file').click();
+$('file').onchange=e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ const i=new Image(),u=URL.createObjectURL(f);
+ i.onload=()=>{const s=Math.min(1,1024/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);$('pic').textContent='✅';status('الصورة جاهزة، دوس إرسال')};
+ i.onerror=()=>status('مش قادر أفتح الصورة');
+ i.src=u;
+};
+/* ---------- المكالمة الصوتية ---------- */
+const VOICE="nova"; /* جرّب كمان: alloy, shimmer, onyx */
+let stopVoice=null;
+async function speak(t){
+ const c=call,k=POLLINATIONS_KEY.trim()||$('pkey').value.trim();
+ if(c&&k){
+  try{
+   status('بيجهز صوته...');
+   const r=await fetch('https://gen.pollinations.ai/v1/audio/speech',{method:'POST',headers:{Authorization:'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify({input:t,voice:VOICE}),signal:AbortSignal.timeout(20000)});
+   if(!r.ok)throw 0;
+   const buf=await c.ctx.decodeAudioData(await r.arrayBuffer());
+   if(call!==c)return;
+   await c.ctx.resume();
+   mode('talk');status('Ahmed AI بيتكلم...');
+   await new Promise(done=>{const src=c.ctx.createBufferSource();src.buffer=buf;src.connect(c.ctx.destination);src.onended=done;stopVoice=()=>{try{src.stop()}catch(e){}done()};src.start()});
+   stopVoice=null;return;
+  }catch(e){if(call!==c)return;status('صوت Pollinations مش متاح، بستخدم صوت التليفون')}
+ }
+ await phoneVoice(t);
+}
+function phoneVoice(t){return new Promise(done=>{
+ if(!window.speechSynthesis)return done();
+ const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';
+ const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));if(v)u.voice=v;
+ const timer=setTimeout(done,3000+t.length*120);
+ u.onend=u.onerror=()=>{clearTimeout(timer);done()};
+ mode('talk');status('Ahmed AI بيتكلم...');speechSynthesis.cancel();speechSynthesis.speak(u);
+})}
+function record(c){return new Promise(done=>{
+ const rec=new MediaRecorder(c.stream),parts=[],data=new Uint8Array(c.an.fftSize);
+ let heard=false,last=Date.now();const start=last;
+ rec.ondataavailable=e=>parts.push(e.data);
+ rec.onstop=()=>done(heard?new Blob(parts,{type:rec.mimeType}):null);
+ rec.start();
+ const t=setInterval(()=>{
+  c.an.getByteTimeDomainData(data);
+  const vol=Math.sqrt(data.reduce((s,x)=>s+(x-128)**2,0)/data.length),now=Date.now();
+  if(vol>6){heard=true;last=now}
+  if(call!==c||(heard&&now-last>1400)||now-start>(heard?30000:12000)){clearInterval(t);rec.stop()}
+ },100);
+})}
+function endCall(msg){
+ if(!call)return;
+ if(stopVoice)stopVoice();call.stream.getTracks().forEach(t=>t.stop());call.ctx.close();call=null;
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ app.classList.remove('calling');mode();status(msg||'المكالمة خلصت');
+}
+$('call').onclick=async()=>{
+ if(call)return endCall();
+ if(busy)return;
+ if(!key()){$('set').hidden=false;return status('حط مفتاح Groq الأول')}
+ if(!navigator.mediaDevices||!window.MediaRecorder)return status('المكالمة محتاجة متصفح حديث ورابط https');
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ if(window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(' '));
+ let stream;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+ catch(e){ctx.close();return status('اسمح باستخدام المايك من إعدادات المتصفح')}
+ await ctx.resume();
+ const an=ctx.createAnalyser();ctx.createMediaStreamSource(stream).connect(an);
+ const c=call={ctx,stream,an};app.classList.add('calling','chatting');
+ await speak('أهلاً، أنا Ahmed AI، اتكلم أنا سامعك');
+ while(call===c){
+  mode('listen');status('سامعك... اتكلم');
+  const audio=await record(c);
+  if(call!==c)break;
+  if(!audio)continue;
+  mode('think');status('بيفهم كلامك...');
+  try{
+   const fd=new FormData();
+   fd.append('file',audio,audio.type.includes('mp4')?'a.mp4':'a.webm');
+   fd.append('model','whisper-large-v3-turbo');fd.append('language','ar');
+   const j=await groq('audio/transcriptions',fd);
+   if(call===c&&j.text.trim())await ask(j.text.trim());
+  }catch(e){endCall(e.message)}
+ }
+};
+/* ---------- توليد الصور (Pollinations) ---------- */
+try{$('pkey').value=localStorage.getItem('ahmed_pkey')||''}catch(e){}
+$('pkey').oninput=e=>{try{localStorage.setItem('ahmed_pkey',e.target.value.trim())}catch(x){}};
+$('draw').onclick=async()=>{
+ const q=$('txt').value.trim(),k=POLLINATIONS_KEY.trim()||$('pkey').value.trim();
+ if(busy)return;
+ if(!q)return status('اكتب وصف الصورة الأول، وبعدين دوس 🖼️');
+ if(!k){$('set').hidden=false;return status('حط مفتاح Pollinations الأول')}
+ busy=true;$('txt').value='';app.classList.add('chatting');bubble('🖼️ '+q,true);mode('think');status('بيرسم...');
+ try{
+  const r=await fetch('https://gen.pollinations.ai/image/'+encodeURIComponent(q)+'?model='+encodeURIComponent('black-forest-labs/flux.1-schnell'),{headers:{Authorization:'Bearer '+k}});
+  if(!r.ok)throw new Error(r.status===401?'مفتاح الصور غلط.':r.status===402?'رصيد Pollinations خلص.':'خدمة الصور رجّعت خطأ '+r.status);
+  const u=URL.createObjectURL(await r.blob()),d=bubble('',false,u),a=document.createElement('a');
+  a.href=u;a.download='ahmed-ai.jpg';a.textContent='⬇️ حفظ الصورة';a.style.color='inherit';d.append(a);
+  d.querySelector('img').onload=()=>$('log').scrollTop=1e9;
+  status('');
+ }catch(e){$('txt').value=q;status(e instanceof TypeError?'مفيش اتصال بخدمة الصور.':e.message)}
+ mode();busy=false;
+};
+/* ---------- المحادثات و Firebase ---------- */
+const DB='https://elsho3l-default-rtdb.firebaseio.com/ahmedai/';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let uid=get('ahmed_uid','');
+if(!uid){uid=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');put('ahmed_uid',uid)}
+let chats=get('ahmed_chats',{}),cid;
+async function cloud(method,path,body){
+ try{const r=await fetch(DB+uid+path+'.json',{method,body:body&&JSON.stringify(body)});if(!r.ok)throw 0;$('sync').textContent='☁️ متزامن';return await r.json()}
+ catch(e){$('sync').textContent='محفوظ على الجهاز بس (Firebase مش متاح)'}
+}
+function save(){
+ chats[cid]={t:hist[0].content.slice(0,40),at:Date.now(),m:hist};
+ put('ahmed_chats',chats);cloud('PUT','/'+cid,chats[cid]);draw();
+}
+function show(id){
+ if(busy)return;endCall();
+ cid=id||Date.now().toString(36);hist=chats[cid]?[...chats[cid].m]:[];
+ $('log').textContent='';app.classList.toggle('chatting',hist.length>0);
+ if(!hist.length)bubble(HI);else hist.forEach(x=>bubble(x.content,x.role==='user'));
+ $('side').classList.remove('open');status('');
+}
+function draw(){
+ const q=$('find').value.trim();$('list').textContent='';
+ Object.keys(chats).sort((a,b)=>chats[b].at-chats[a].at).forEach(id=>{
+  const c=chats[id];if(q&&!c.m.some(x=>x.content.includes(q)))return;
+  const row=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');
+  row.className='row';open.textContent=c.t;del.textContent='🗑';del.setAttribute('aria-label','مسح');
+  open.onclick=()=>show(id);
+  del.onclick=()=>{if(busy||!confirm('تمسح المحادثة دي؟'))return;delete chats[id];put('ahmed_chats',chats);cloud('DELETE','/'+id);draw();if(id===cid)show()};
+  row.append(open,del);$('list').append(row);
+ });
+}
+$('menu').onclick=()=>$('side').classList.add('open');
+$('close').onclick=()=>$('side').classList.remove('open');
+$('new').onclick=()=>show();
+$('find').oninput=draw;
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.dataset.q)};
+const COLORS=['#8b7bff','#22b8cf','#e0559a','#4c8dff'];
+let hue=get('ahmed_color',0);
+const paint=()=>document.documentElement.style.setProperty('--ac',COLORS[hue]);
+$('theme').onclick=()=>{hue=(hue+1)%COLORS.length;put('ahmed_color',hue);paint()};
+/* دوسة على رد الـ AI تنسخه */
+$('log').onclick=e=>{const m=e.target.closest('.m:not(.me)');if(m&&navigator.clipboard)navigator.clipboard.writeText(m.textContent).then(()=>status('اتنسخ ✓'))};
+paint();show();draw();
+cloud('GET','').then(r=>{if(!r)return;for(const id in r)if(r[id].m&&(!chats[id]||r[id].at>chats[id].at))chats[id]=r[id];put('ahmed_chats',chats);draw()});
+</script>
+</body>
+</html>
